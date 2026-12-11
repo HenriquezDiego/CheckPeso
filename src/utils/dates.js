@@ -1,5 +1,27 @@
-/** Días oficiales de control: martes (2) y viernes (5). JS: 0=dom … 6=sáb */
-export const OFFICIAL_WEEKDAYS = new Set([2, 5])
+import { DEFAULT_OFFICIAL_WEEKDAYS } from '@/storage/settingsStore'
+
+/**
+ * Fallback estático (martes/viernes). La app usa `useSettings` en runtime;
+ * esto queda para utilidades sin Vue y compatibilidad.
+ * JS: 0=dom … 6=sáb
+ */
+export const OFFICIAL_WEEKDAYS = new Set(DEFAULT_OFFICIAL_WEEKDAYS)
+
+/** @type {(() => Set<number>) | null} */
+let officialWeekdaysResolver = null
+
+/** Conecta el resolver reactivo de `useSettings` (llamar al arrancar). */
+export function bindOfficialWeekdaysResolver(resolver) {
+  officialWeekdaysResolver = typeof resolver === 'function' ? resolver : null
+}
+
+function currentOfficialWeekdays() {
+  if (officialWeekdaysResolver) {
+    const resolved = officialWeekdaysResolver()
+    if (resolved instanceof Set) return resolved
+  }
+  return OFFICIAL_WEEKDAYS
+}
 
 const MONTH_NAMES = [
   'Enero',
@@ -38,7 +60,7 @@ export function todayKey() {
 }
 
 export function isOfficialWeekday(date) {
-  return OFFICIAL_WEEKDAYS.has(date.getDay())
+  return currentOfficialWeekdays().has(date.getDay())
 }
 
 export function isOfficialDateKey(key) {

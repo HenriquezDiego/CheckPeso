@@ -2,7 +2,7 @@ import { isOfficialDateKey, todayKey } from '@/utils/dates'
 
 /**
  * Destino al abrir la app:
- * - Martes/Viernes con datos incompletos → registro de hoy
+ * - Día de control configurado con datos incompletos → registro de hoy
  * - En cualquier otro caso → calendario
  */
 export function resolveStartRoute(dayStatus) {

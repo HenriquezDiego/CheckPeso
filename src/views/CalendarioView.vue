@@ -1,7 +1,10 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
 import MonthCalendar from '@/components/MonthCalendar.vue'
+import { useSettings } from '@/composables/useSettings'
 import { todayKey } from '@/utils/dates'
+
+const { officialLegendLabel } = useSettings()
 </script>
 
 <template>
@@ -15,7 +18,7 @@ import { todayKey } from '@/utils/dates'
         <span class="legend__icon legend__icon--official" aria-hidden="true">
           <AppIcon name="blood" :size="14" />
         </span>
-        <span>Mar / Vie</span>
+        <span>{{ officialLegendLabel }}</span>
       </li>
       <li class="legend__item">
         <span class="legend__icon legend__icon--extra" aria-hidden="true">
